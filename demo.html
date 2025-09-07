@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Marketing - Propelling Your Brand Forward</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Almost black for a modern feel */
+        }
+        .hero-gradient-text {
+            background: linear-gradient(45deg, #f43f5e, #d946ef, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(217, 70, 239, 0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 25px rgba(217, 70, 239, 0.7);
+        }
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+             border-color: rgba(217, 70, 239, 0.5);
+             transform: translateY(-5px);
+        }
+        
+        /* Background Animation */
+        #background-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50%;
+            animation: rise 25s infinite;
+        }
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-1080px);
+                opacity: 0;
+            }
+        }
+        /* Form Styles */
+        .form-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #d946ef;
+        }
+        /* Star Rating */
+        .star-rating {
+            cursor: pointer;
+        }
+        .star-rating i {
+            transition: color 0.2s;
+        }
+        /* Scroll Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- Background Animation Container -->
+    <div id="background-wrap"></div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10">
+        <!-- Header -->
+        <header class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-3xl font-bold tracking-tighter">Vortex<span class="text-fuchsia-500">.</span></h1>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#services" class="hover:text-fuchsia-400 transition-colors">Services</a>
+                <a href="#reviews" class="hover:text-fuchsia-400 transition-colors">Reviews</a>
+                <a href="#contact" class="hover:text-fuchsia-400 transition-colors">Contact</a>
+                <a href="#know-more" class="bg-white/10 px-4 py-2 rounded-full hover:bg-white/20 transition-colors">Know More</a>
+            </nav>
+            <button class="md:hidden">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <main id="home" class="container mx-auto px-6 pt-24 pb-32 text-center">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-4 leading-tight">
+                Marketing That <span class="hero-gradient-text">Actually Works.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+                We're not just another agency. We're your dedicated growth partner, crafting data-driven strategies that captivate audiences and deliver measurable results.
+            </p>
+            <div class="flex justify-center items-center gap-4">
+                <a href="#contact" class="cta-button bg-fuchsia-600 text-white font-semibold py-3 px-8 rounded-full">
+                    Start Your Growth
+                </a>
+                <a href="#services" class="font-semibold py-3 px-8 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center gap-2">
+                    Our Services <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </main>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-black/50 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tighter">Our Arsenal of Services</h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Everything you need to dominate your digital landscape.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <div class="inline-block bg-rose-500/10 p-4 rounded-xl mb-4">
+                            <i data-lucide="search" class="w-10 h-10 text-rose-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">SEO Mastery</h3>
+                        <p class="text-gray-400">Climb the ranks and be seen. Our SEO strategies put you on top of search results, driving organic traffic that converts.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <div class="inline-block bg-fuchsia-500/10 p-4 rounded-xl mb-4">
+                            <i data-lucide="users" class="w-10 h-10 text-fuchsia-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Social Media Buzz</h3>
+                        <p class="text-gray-400">We create communities, not just follower counts. Engaging campaigns that build brand loyalty and spread your message like wildfire.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <div class="inline-block bg-violet-500/10 p-4 rounded-xl mb-4">
+                            <i data-lucide="pencil-ruler" class="w-10 h-10 text-violet-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Content That Converts</h3>
+                        <p class="text-gray-400">From compelling blog posts to stunning visuals, we craft content that tells your story and turns readers into customers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Section -->
+        <section id="reviews" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tighter">Hear From Our Partners</h2>
+                    <p class="text-gray-400 mt-2">We let our results do the talking. And our clients.</p>
+                </div>
+                <div id="review-slider" class="flex overflow-hidden w-full relative">
+                    <div id="review-container" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Reviews will be dynamically inserted here -->
+                    </div>
+                </div>
+                <div class="flex justify-center mt-8 space-x-2" id="slider-dots">
+                    <!-- Dots will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Leave a Review Section -->
+        <section id="leave-review" class="pb-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <div class="glass-card max-w-3xl mx-auto p-8 rounded-2xl">
+                    <h3 class="text-3xl font-bold text-center mb-6">Leave Your Feedback</h3>
+                    <form id="review-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" id="reviewer-name" placeholder="Your Name" class="form-input w-full" required>
+                            <input type="text" id="reviewer-company" placeholder="Your Company" class="form-input w-full" required>
+                        </div>
+                        <textarea id="reviewer-quote" placeholder="Your review..." rows="4" class="form-input w-full" required></textarea>
+                        <div class="flex items-center justify-center space-x-4">
+                            <span class="text-gray-400">Your Rating:</span>
+                            <div id="star-rating" class="star-rating flex">
+                                <!-- Stars will be dynamically inserted here -->
+                            </div>
+                        </div>
+                        <button type="submit" class="cta-button bg-fuchsia-600 text-white font-semibold py-3 px-8 rounded-full w-full">Submit Review</button>
+                    </form>
+                    <p id="success-message" class="text-center text-green-400 mt-4 hidden">Thank you! Your review has been added.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Know More / About Section -->
+        <section id="know-more" class="py-20 bg-black/50 fade-in-section">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Why Vortex?</h2>
+                    <p class="text-gray-300 mb-8 text-lg">We blend creativity with analytics. Our approach is simple: understand your goals, analyze the data, and execute flawlessly. We're more than a service provider; we're an extension of your team, committed to your success.</p>
+                    <a href="#contact" class="cta-button bg-fuchsia-600 text-white font-semibold py-3 px-8 rounded-full inline-block">
+                        Let's Talk Strategy
+                    </a>
+                </div>
+                 <div>
+                    <img src="https://placehold.co/600x400/0a0a0a/d946ef?text=Your+Success+Story" alt="Marketing strategy illustration" class="rounded-2xl shadow-2xl shadow-fuchsia-900/20">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Ready to Amplify Your Brand?</h2>
+                 <p class="text-gray-400 max-w-2xl mx-auto mb-10">Reach out today for a free consultation. No pressure, just possibilities. Let's explore how we can propel your brand to new heights.</p>
+                 <a href="mailto:hello@vortexmarketing.com" class="text-2xl font-bold hero-gradient-text hover:brightness-125 transition">
+                    hello@vortexmarketing.com
+                 </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-10 border-t border-white/10">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <p class="text-gray-400 mb-4 md:mb-0">&copy; 2025 Vortex Marketing. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890?text=Hello!%20I'm%20interested%20in%20your%20marketing%20services." target="_blank" class="whatsapp-float">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+
+    <script>
+        // Testimonial Data
+        const testimonials = [
+            {
+                quote: "Working with Vortex was a game-changer. Our online presence has never been stronger, and our lead generation has increased by 300%!",
+                name: "Sarah Johnson",
+                company: "CEO, InnovateTech",
+                rating: 5
+            },
+            {
+                quote: "The team's creativity and data-driven approach are unmatched. They truly understand our brand and have delivered phenomenal results.",
+                name: "Michael Chen",
+                company: "Marketing Director, FutureGadgets",
+                rating: 5
+            },
+            {
+                quote: "From social media to SEO, Vortex has elevated every aspect of our digital marketing. They are professional, responsive, and incredibly effective.",
+                name: "Emily Rodriguez",
+                company: "Founder, Lifestyle Co.",
+                rating: 5
+            },
+            {
+                quote: "I was skeptical about agencies, but Vortex proved me wrong. Their transparent reporting and tangible results have made me a believer.",
+                name: "David Lee",
+                company: "Owner, Prime Goods",
+                rating: 4
+            }
+        ];
+
+        // DOM Elements
+        const reviewContainer = document.getElementById('review-container');
+        const sliderDots = document.getElementById('slider-dots');
+        const reviewForm = document.getElementById('review-form');
+        const starRatingContainer = document.getElementById('star-rating');
+        const successMessage = document.getElementById('success-message');
+
+        let currentSlide = 0;
+        let currentRating = 0;
+        let slideInterval;
+
+        function renderSlider() {
+            reviewContainer.innerHTML = '';
+            sliderDots.innerHTML = '';
+            reviewContainer.style.transform = `translateX(0%)`;
+
+            testimonials.forEach((testimonial, index) => {
+                const card = document.createElement('div');
+                card.className = 'w-full flex-shrink-0 px-4';
+                
+                let starsHTML = '<div class="flex justify-center mb-4 gap-1">';
+                for (let i = 0; i < 5; i++) {
+                    starsHTML += `<i data-lucide="star" class="w-5 h-5 ${i < testimonial.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-600'}"></i>`;
+                }
+                starsHTML += '</div>';
+
+                card.innerHTML = `
+                    <div class="glass-card p-8 rounded-2xl max-w-3xl mx-auto text-center">
+                        ${starsHTML}
+                        <p class="text-xl md:text-2xl italic text-gray-200 mb-6">"${testimonial.quote}"</p>
+                        <div>
+                            <p class="font-bold text-lg text-white">${testimonial.name}</p>
+                            <p class="text-fuchsia-400">${testimonial.company}</p>
+                        </div>
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+
+                const dot = document.createElement('button');
+                dot.className = `w-3 h-3 rounded-full transition-colors ${index === 0 ? 'bg-fuchsia-500' : 'bg-gray-600'}`;
+                dot.addEventListener('click', () => goToSlide(index));
+                sliderDots.appendChild(dot);
+            });
+            lucide.createIcons();
+            currentSlide = 0;
+            updateDots();
+        }
+
+        function updateDots() {
+            Array.from(sliderDots.children).forEach((dot, index) => {
+                dot.classList.toggle('bg-fuchsia-500', index === currentSlide);
+                dot.classList.toggle('bg-gray-600', index !== currentSlide);
+            });
+        }
+
+        function goToSlide(slideIndex) {
+            const numSlides = testimonials.length;
+            currentSlide = (slideIndex + numSlides) % numSlides;
+            reviewContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+            resetInterval();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+        
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Star Rating Logic
+        function renderStars(rating = 0) {
+            starRatingContainer.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const starIcon = document.createElement('i');
+                starIcon.setAttribute('data-lucide', 'star');
+                starIcon.className = `w-6 h-6 ${i <= rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-500'}`;
+                starRatingContainer.appendChild(starIcon);
+            }
+            lucide.createIcons();
+        }
+
+        starRatingContainer.addEventListener('mouseover', e => {
+            if(e.target.tagName === 'I' || e.target.closest('i')) {
+                const starElements = [...starRatingContainer.children];
+                const hoverIndex = starElements.indexOf(e.target.closest('i'));
+                renderStars(hoverIndex + 1);
+            }
+        });
+
+        starRatingContainer.addEventListener('mouseout', () => renderStars(currentRating));
+
+        starRatingContainer.addEventListener('click', e => {
+            if(e.target.tagName === 'I' || e.target.closest('i')) {
+                const starElements = [...starRatingContainer.children];
+                currentRating = starElements.indexOf(e.target.closest('i')) + 1;
+                renderStars(currentRating);
+            }
+        });
+
+        // Form Submission
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reviewer-name').value;
+            const company = document.getElementById('reviewer-company').value;
+            const quote = document.getElementById('reviewer-quote').value;
+            
+            if (!name || !company || !quote || currentRating === 0) {
+                alert('Please fill out all fields and provide a rating.');
+                return;
+            }
+
+            const newReview = { name, company, quote, rating: currentRating };
+            testimonials.push(newReview);
+            
+            renderSlider();
+            goToSlide(testimonials.length - 1);
+            
+            reviewForm.reset();
+            currentRating = 0;
+            renderStars(0);
+
+            successMessage.classList.remove('hidden');
+            setTimeout(() => successMessage.classList.add('hidden'), 3000);
+        });
+
+        // Background bubbles animation
+        const backgroundWrap = document.getElementById('background-wrap');
+        const bubbleCount = 20;
+        const vibrantColors = [ 'rgba(244, 63, 94, 0.2)', 'rgba(217, 70, 239, 0.2)', 'rgba(139, 92, 246, 0.2)' ];
+
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 10 + 15 + 's';
+            bubble.style.animationDelay = Math.random() * 5 + 's';
+            bubble.style.background = vibrantColors[Math.floor(Math.random() * vibrantColors.length)];
+            backgroundWrap.appendChild(bubble);
+        }
+        
+        // Scroll Animation Observer
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
+
+        // Initializations
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSlider();
+            renderStars();
+            slideInterval = setInterval(nextSlide, 5000);
+            lucide.createIcons();
+        });
+
+    </script>
+</body>
+</html>
